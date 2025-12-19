@@ -14,7 +14,7 @@ class NewItem extends StatefulWidget {
 class _NewItemState extends State<NewItem> {
 
   // Default settings
-  static const defautName = "New grocery";
+  static const defaultName = "New grocery";
   static const defaultQuantity = 1;
   static const defaultCategory = GroceryCategory.fruit;
 
@@ -28,7 +28,7 @@ class _NewItemState extends State<NewItem> {
     super.initState();
 
     // Initialize intputs with default settings
-    _nameController.text = defautName;
+    _nameController.text = defaultName;
     _quantityController.text = defaultQuantity.toString();
   }
 
@@ -43,10 +43,25 @@ class _NewItemState extends State<NewItem> {
 
   void onReset() {
     // Will be implemented later - Reset all fields to the initial values
+        setState(() {
+      _nameController.text = defaultName;
+      _quantityController.text = defaultQuantity.toString();
+      _selectedCategory = defaultCategory;
+    });
   }
 
   void onAdd() {
     // Will be implemented later - Create and return the new grocery
+    String name = _nameController.text;
+    int? quantity = int.tryParse(_quantityController.text);
+
+    if(quantity == null){
+      return;
+    }
+
+    final grocery = Grocery(id: name + quantity.toString(),name: name, quantity: quantity, category: _selectedCategory);
+    Navigator.of(context).pop(grocery);
+
   }
 
   @override
@@ -76,7 +91,7 @@ class _NewItemState extends State<NewItem> {
                 Expanded(
                   child: DropdownButtonFormField<GroceryCategory>(
                     initialValue: _selectedCategory,
-                    items: [  ],
+                    items: [ ],
                     onChanged: (value) {
                       if (value != null) {
                         setState(() {
